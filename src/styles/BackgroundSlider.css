@@ -1,0 +1,221 @@
+.bg-slider-alt {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  background: #000;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .bg-slider-alt {
+    height: 400px;
+  }
+}
+
+@media (max-width: 576px) {
+  .bg-slider-alt {
+    height: 300px;
+  }
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.08) translateX(100%);
+  transition:
+    opacity 1.2s ease-in-out,
+    transform 1.2s ease-in-out;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+  z-index: 2;
+}
+
+.slide.prev {
+  opacity: 0;
+  transform: scale(1.05) translateX(-100%);
+  z-index: 1;
+}
+
+.slide.inactive {
+  opacity: 0;
+  transform: scale(1.05) translateX(100%);
+  z-index: 0;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6));
+  backdrop-filter: blur(1.5px);
+  z-index: 1;
+}
+
+.bg-slider-content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  width: 100%;
+  max-width: 1200px;
+  text-align: left;
+
+}
+
+.top-badges {
+  display: flex;
+  justify-content: left;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.top-badge {
+  border: 2px solid #ffc107;
+  border-radius: 30px;
+  padding: 6px 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: #fff;
+  background-color: rgba(255, 193, 7, 0.2);
+  box-shadow: 0 0 14px rgba(255, 193, 7, 0.35);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  animation: fadeSlideUp 0.9s ease-out forwards;
+  animation-delay: 1s;
+}
+
+.small-text {
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  animation: fadeSlideUp 0.9s ease-out forwards;
+  animation-delay: 1.2s;
+}
+
+.big-text {
+  font-weight: 900;
+  font-size: 2.2rem;
+  width: 600px;
+  margin-bottom: 40px;
+  text-shadow: 3px 3px 14px rgba(0, 0, 0, 0.9);
+  user-select: none;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease-out forwards;
+  animation-delay: 1.5s;
+}
+
+@media (max-width: 768px) {
+  .big-text {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .big-text {
+    font-size: 1.4rem;
+    width: 340px;
+  }
+
+  .small-text {
+    font-size: 0.85rem;
+  }
+.bg-slider-content {
+  max-width: 400px;
+
+}
+  .btn-warning {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+  }
+}
+.btn-warning {
+  background: rgba(255, 193, 7, 0.08);
+  color: #ffc107;
+  border: 2px solid rgba(255, 193, 7, 0.7);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 12px 28px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  backdrop-filter: blur(8px);
+  transform: scale(1.05);
+  box-shadow: 0 0 18px 4px rgba(255, 213, 0, 0.35),
+              0 0 30px 10px rgba(255, 213, 0, 0.15) inset;
+  opacity: 0;
+  animation: fadeScaleIn 1s ease-out forwards;
+  animation-delay: 1.8s;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover Glow Effect */
+.btn-warning:hover {
+  background: rgba(255, 193, 7, 0.15);
+  transform: scale(1.08);
+  box-shadow:
+    0 0 25px 6px rgba(255, 213, 0, 0.6),
+    0 0 40px 16px rgba(255, 213, 0, 0.25),
+    0 0 50px 18px rgba(255, 193, 7, 0.3) inset;
+  color: #fff;
+  border-color: #ffc107;
+}
+
+/* Optional: pulse effect when hovered */
+.btn-warning::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  background: radial-gradient(circle, rgba(255, 213, 0, 0.4) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  z-index: 0;
+}
+
+.btn-warning:hover::after {
+  opacity: 1;
+  transform: scale(1.4);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
